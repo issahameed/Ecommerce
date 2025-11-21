@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manage Categories - Admin Panel</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="../assets/css/Pstyle.css" rel="stylesheet">
+</head>
+<body class="bg-light">
+    <div class="container-fluid">
+        <div class="row">
+            <!-- Sidebar -->
+            <div class="col-md-3 col-lg-2 px-0 admin-sidebar">
+                <div class="p-3">
+                    <h4 class="text-white mb-4">
+                        <i class="fas fa-cogs me-2"></i>Admin Panel
+                    </h4>
+                    <nav class="nav flex-column">
+                        <a class="nav-link admin-nav-link" href="dashboard.html">
+                            <i class="fas fa-tachometer-alt me-2"></i>Dashboard
+                        </a>
+                        <a class="nav-link admin-nav-link" href="Dproducts.html">
+                            <i class="fas fa-box me-2"></i>Products
+                        </a>
+                        <a class="nav-link admin-nav-link active" href="categories.html">
+                            <i class="fas fa-tags me-2"></i>Categories
+                        </a>
+                        <a class="nav-link admin-nav-link" href="orders.html">
+                            <i class="fas fa-shopping-cart me-2"></i>Orders
+                        </a>
+                        <a class="nav-link admin-nav-link" href="customers.html">
+                            <i class="fas fa-users me-2"></i>Customers
+                        </a>
+                        <hr class="text-white-50">
+                        <a class="nav-link admin-nav-link" href="../Pindex.html">
+                            <i class="fas fa-globe me-2"></i>Visit Store
+                        </a>
+                        <a class="nav-link admin-nav-link" href="../login.html">
+                            <i class="fas fa-sign-out-alt me-2"></i>Logout
+                        </a>
+                    </nav>
+                </div>
+            </div>
+            
+            <!-- Main Content -->
+            <div class="col-md-9 col-lg-10">
+                <!-- Header -->
+                <div class="admin-header p-4 mb-4">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <h1 class="h3 mb-0">Category Management</h1>
+                            <p class="mb-0 opacity-75">Organize and manage product categories</p>
+                        </div>
+                        <button class="btn btn-light" data-bs-toggle="modal" data-bs-target="#addCategoryModal">
+                            <i class="fas fa-plus me-2"></i>Add Category
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Categories Grid -->
+                <div class="row g-4">
+                    <div class="col-md-6 col-lg-4">
+                        <div class="card admin-card text-center">
+                            <div class="card-body">
+                                <div class="text-primary mb-3">
+                                    <i class="fas fa-mobile-alt fa-3x"></i>
+                                </div>
+                                <h5 class="card-title">Smartphones</h5>
+                                <p class="card-text text-muted">Latest mobile phones and accessories</p>
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <span class="badge bg-primary">3 Products</span>
+                                    <div class="btn-group btn-group-sm">
+                                        <button class="btn btn-outline-secondary" title="Edit">
+                                            <i class="fas fa-edit"></i>
+                                        </button>
+                                        <button class="btn btn-outline-danger" title="Delete">
+                                            <i class="fas fa-trash"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="col-md-6 col-lg-4">
+                        <div class="card admin-card text-center">
+                            <div class="card-body">
+                                <div class="text-secondary mb-3">
+                                    <i class="fas fa-laptop fa-3x"></i>
+                                </div>
+                                <h5 class="card-title">Laptops</h5>
+                                <p class="card-text text-muted">Powerful computers for work and gaming</p>
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <span class="badge bg-secondary">2 Products</span>
+                                    <div class="btn-group btn-group-sm">
+                                        <button class="btn btn-outline-secondary" title="Edit">
+                                            <i class="fas fa-edit"></i>
+                                        </button>
+                                        <button class="btn btn-outline-danger" title="Delete">
+                                            <i class="fas fa-trash"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="col-md-6 col-lg-4">
+                        <div class="card admin-card text-center">
+                            <div class="card-body">
+                                <div class="text-info mb-3">
+                                    <i class="fas fa-tablet-alt fa-3x"></i>
+                                </div>
+                                <h5 class="card-title">Tablets</h5>
+                                <p class="card-text text-muted">Portable devices for productivity and entertainment</p>
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <span class="badge bg-info">1 Product</span>
+                                    <div class="btn-group btn-group-sm">
+                                        <button class="btn btn-outline-secondary" title="Edit">
+                                            <i class="fas fa-edit"></i>
+                                        </button>
+                                        <button class="btn btn-outline-danger" title="Delete">
+                                            <i class="fas fa-trash"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="col-md-6 col-lg-4">
+                        <div class="card admin-card text-center">
+                            <div class="card-body">
+                                <div class="text-warning mb-3">
+                                    <i class="fas fa-headphones fa-3x"></i>
+                                </div>
+                                <h5 class="card-title">Accessories</h5>
+                                <p class="card-text text-muted">Cables, cases, and other tech accessories</p>
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <span class="badge bg-warning">1 Product</span>
+                                    <div class="btn-group btn-group-sm">
+                                        <button class="btn btn-outline-secondary" title="Edit">
+                                            <i class="fas fa-edit"></i>
+                                        </button>
+                                        <button class="btn btn-outline-danger" title="Delete">
+                                            <i class="fas fa-trash"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="col-md-6 col-lg-4">
+                        <div class="card admin-card text-center">
+                            <div class="card-body">
+                                <div class="text-success mb-3">
+                                    <i class="fas fa-gamepad fa-3x"></i>
+                                </div>
+                                <h5 class="card-title">Gaming</h5>
+                                <p class="card-text text-muted">Gaming consoles, accessories, and peripherals</p>
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <span class="badge bg-success">0 Products</span>
+                                    <div class="btn-group btn-group-sm">
+                                        <button class="btn btn-outline-secondary" title="Edit">
+                                            <i class="fas fa-edit"></i>
+                                        </button>
+                                        <button class="btn btn-outline-danger" title="Delete">
+                                            <i class="fas fa-trash"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="col-md-6 col-lg-4">
+                        <div class="card admin-card text-center">
+                            <div class="card-body">
+                                <div class="text-danger mb-3">
+                                    <i class="fas fa-volume-up fa-3x"></i>
+                                </div>
+                                <h5 class="card-title">Audio</h5>
+                                <p class="card-text text-muted">Speakers, headphones, and audio equipment</p>
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <span class="badge bg-danger">0 Products</span>
+                                    <div class="btn-group btn-group-sm">
+                                        <button class="btn btn-outline-secondary" title="Edit">
+                                            <i class="fas fa-edit"></i>
+                                        </button>
+                                        <button class="btn btn-outline-danger" title="Delete">
+                                            <i class="fas fa-trash"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Category Statistics -->
+                <div class="row mt-5">
+                    <div class="col-12">
+                        <div class="card admin-card">
+                            <div class="card-header bg-light">
+                                <h5 class="card-title mb-0">
+                                    <i class="fas fa-chart-bar me-2"></i>Category Statistics
+                                </h5>
+                            </div>
+                            <div class="card-body">
+                                <div class="table-responsive">
+                                    <table class="table table-hover">
+                                        <thead class="table-light">
+                                            <tr>
+                                                <th>Category</th>
+                                                <th>Total Products</th>
+                                                <th>In Stock</th>
+                                                <th>Out of Stock</th>
+                                                <th>Total Value</th>
+                                                <th>Status</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr>
+                                                <td>
+                                                    <div class="d-flex align-items-center">
+                                                        <i class="fas fa-mobile-alt text-primary me-2"></i>
+                                                        Smartphones
+                                                    </div>
+                                                </td>
+                                                <td>3</td>
+                                                <td>3</td>
+                                                <td>0</td>
+                                                <td>₹2,79,997</td>
+                                                <td><span class="badge bg-success">Active</span></td>
+                                            </tr>
+                                            <tr>
+                                                <td>
+                                                    <div class="d-flex align-items-center">
+                                                        <i class="fas fa-laptop text-secondary me-2"></i>
+                                                        Laptops
+                                                    </div>
+                                                </td>
+                                                <td>2</td>
+                                                <td>2</td>
+                                                <td>0</td>
+                                                <td>₹2,04,899</td>
+                                                <td><span class="badge bg-success">Active</span></td>
+                                            </tr>
+                                            <tr>
+                                                <td>
+                                                    <div class="d-flex align-items-center">
+                                                        <i class="fas fa-tablet-alt text-info me-2"></i>
+                                                        Tablets
+                                                    </div>
+                                                </td>
+                                                <td>1</td>
+                                                <td>1</td>
+                                                <td>0</td>
+                                                <td>₹89,900</td>
+                                                <td><span class="badge bg-success">Active</span></td>
+                                            </tr>
+                                            <tr>
+                                                <td>
+                                                    <div class="d-flex align-items-center">
+                                                        <i class="fas fa-headphones text-warning me-2"></i>
+                                                        Accessories
+                                                    </div>
+                                                </td>
+                                                <td>1</td>
+                                                <td>1</td>
+                                                <td>0</td>
+                                                <td>₹24,900</td>
+                                                <td><span class="badge bg-success">Active</span></td>
+                                            </tr>
+                                            <tr>
+                                                <td>
+                                                    <div class="d-flex align-items-center">
+                                                        <i class="fas fa-gamepad text-success me-2"></i>
+                                                        Gaming
+                                                    </div>
+                                                </td>
+                                                <td>0</td>
+                                                <td>0</td>
+                                                <td>0</td>
+                                                <td>₹0</td>
+                                                <td><span class="badge bg-secondary">Inactive</span></td>
+                                            </tr>
+                                            <tr>
+                                                <td>
+                                                    <div class="d-flex align-items-center">
+                                                        <i class="fas fa-volume-up text-danger me-2"></i>
+                                                        Audio
+                                                    </div>
+                                                </td>
+                                                <td>0</td>
+                                                <td>0</td>
+                                                <td>0</td>
+                                                <td>₹0</td>
+                                                <td><span class="badge bg-secondary">Inactive</span></td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add Category Modal -->
+    <div class="modal fade" id="addCategoryModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">
+                        <i class="fas fa-plus me-2"></i>Add New Category
+                    </h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <form id="add-category-form">
+                    <div class="modal-body">
+                        <div class="mb-3">
+                            <label for="category-name" class="form-label">Category Name *</label>
+                            <input type="text" class="form-control" id="category-name" required>
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label for="category-description" class="form-label">Description *</label>
+                            <textarea class="form-control" id="category-description" rows="3" required></textarea>
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label for="category-icon" class="form-label">Icon Class</label>
+                            <select class="form-select" id="category-icon">
+                                <option value="fas fa-mobile-alt">Mobile (fas fa-mobile-alt)</option>
+                                <option value="fas fa-laptop">Laptop (fas fa-laptop)</option>
+                                <option value="fas fa-tablet-alt">Tablet (fas fa-tablet-alt)</option>
+                                <option value="fas fa-headphones">Headphones (fas fa-headphones)</option>
+                                <option value="fas fa-gamepad">Gaming (fas fa-gamepad)</option>
+                                <option value="fas fa-volume-up">Audio (fas fa-volume-up)</option>
+                                <option value="fas fa-tv">TV (fas fa-tv)</option>
+                                <option value="fas fa-camera">Camera (fas fa-camera)</option>
+                            </select>
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label for="category-color" class="form-label">Color Theme</label>
+                            <select class="form-select" id="category-color">
+                                <option value="primary">Blue (Primary)</option>
+                                <option value="secondary">Gray (Secondary)</option>
+                                <option value="success">Green (Success)</option>
+                                <option value="danger">Red (Danger)</option>
+                                <option value="warning">Yellow (Warning)</option>
+                                <option value="info">Cyan (Info)</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                        <button type="submit" class="btn btn-primary">
+                            <i class="fas fa-save me-2"></i>Add Category
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Container -->
+    <div class="toast-container"></div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/js/bootstrap.bundle.min.js"></script>
+    <script src="../assets/js/app.js"></script>
+    
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Handle add category form
+            const addCategoryForm = document.getElementById('add-category-form');
+            if (addCategoryForm) {
+                addCategoryForm.addEventListener('submit', handleAddCategory);
+            }
+        });
+        
+        function handleAddCategory(event) {
+            event.preventDefault();
+            
+            const name = document.getElementById('category-name').value.trim();
+            const description = document.getElementById('category-description').value.trim();
+            const icon = document.getElementById('category-icon').value;
+            const color = document.getElementById('category-color').value;
+            
+            if (!name || !description) {
+                showToast('Please fill in all required fields', 'warning');
+                return;
+            }
+            
+            const categories = JSON.parse(localStorage.getItem('categories') || '[]');
+            
+            // Check if category already exists
+            if (categories.find(cat => cat.name.toLowerCase() === name.toLowerCase())) {
+                showToast('Category with this name already exists', 'warning');
+                return;
+            }
+            
+            const newCategory = {
+                id: Date.now(),
+                name,
+                description,
+                icon,
+                color,
+                productCount: 0,
+                createdAt: new Date().toISOString()
+            };
+            
+            categories.push(newCategory);
+            localStorage.setItem('categories', JSON.stringify(categories));
+            
+            showToast(`Category "${name}" added successfully!`, 'success');
+            
+            // Close modal and reset form
+            const modal = bootstrap.Modal.getInstance(document.getElementById('addCategoryModal'));
+            modal.hide();
+            event.target.reset();
+            
+            // Refresh the page or update the display
+            setTimeout(() => {
+                window.location.reload();
+            }, 1000);
+        }
+    </script>
+</body>
+</html>

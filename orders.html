@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Order Management - Admin Panel</title>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="../assets/css/Pstyle.css" rel="stylesheet">
+</head>
+<body class="bg-light">
+  <div class="container-fluid">
+    <div class="row">
+      <!-- Sidebar -->
+      <div class="col-md-3 col-lg-2 px-0 admin-sidebar">
+        <div class="p-3">
+          <h4 class="text-white mb-4">
+            <i class="fas fa-cogs me-2"></i>Admin Panel
+          </h4>
+          <nav class="nav flex-column">
+            <a class="nav-link admin-nav-link" href="dashboard.html">
+              <i class="fas fa-tachometer-alt me-2"></i>Dashboard
+            </a>
+            <a class="nav-link admin-nav-link" href="Dproducts.html">
+              <i class="fas fa-box me-2"></i>Products
+            </a>
+            <a class="nav-link admin-nav-link" href="categories.html">
+              <i class="fas fa-tags me-2"></i>Categories
+            </a>
+            <a class="nav-link admin-nav-link active" href="orders.html">
+              <i class="fas fa-shopping-cart me-2"></i>Orders
+            </a>
+            <a class="nav-link admin-nav-link" href="customers.html">
+              <i class="fas fa-users me-2"></i>Customers
+            </a>
+            <hr class="text-white-50">
+            <a class="nav-link admin-nav-link" href="../Pindex.html">
+              <i class="fas fa-globe me-2"></i>Visit Store
+            </a>
+            <a class="nav-link admin-nav-link" href="../login.html">
+              <i class="fas fa-sign-out-alt me-2"></i>Logout
+            </a>
+          </nav>
+        </div>
+      </div>
+
+      <!-- Main Content -->
+      <div class="col-md-9 col-lg-10">
+        <!-- Header -->
+        <div class="admin-header p-4 mb-4">
+          <div class="d-flex justify-content-between align-items-center">
+            <div>
+              <h1 class="h3 mb-0">Order Management</h1>
+              <p class="mb-0 opacity-75">Track and manage customer orders</p>
+            </div>
+            <div class="d-flex gap-2">
+              <select class="form-select" id="order-status-filter">
+                <option value="">All Orders</option>
+                <option value="pending">Pending</option>
+                <option value="processing">Processing</option>
+                <option value="shipped">Shipped</option>
+                <option value="delivered">Delivered</option>
+                <option value="cancelled">Cancelled</option>
+              </select>
+              <button class="btn btn-light" onclick="exportOrders()">
+                <i class="fas fa-download me-2"></i>Export
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Order Stats -->
+        <div class="row g-4 mb-4">
+          <div class="col-md-3">
+            <div class="card admin-card text-center">
+              <div class="card-body">
+                <div class="text-warning mb-2">
+                  <i class="fas fa-clock fa-2x"></i>
+                </div>
+                <h4 class="card-title">12</h4>
+                <p class="card-text text-muted">Pending Orders</p>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-3">
+            <div class="card admin-card text-center">
+              <div class="card-body">
+                <div class="text-info mb-2">
+                  <i class="fas fa-cog fa-2x"></i>
+                </div>
+                <h4 class="card-title">8</h4>
+                <p class="card-text text-muted">Processing</p>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-3">
+            <div class="card admin-card text-center">
+              <div class="card-body">
+                <div class="text-primary mb-2">
+                  <i class="fas fa-shipping-fast fa-2x"></i>
+                </div>
+                <h4 class="card-title">15</h4>
+                <p class="card-text text-muted">Shipped</p>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-3">
+            <div class="card admin-card text-center">
+              <div class="card-body">
+                <div class="text-success mb-2">
+                  <i class="fas fa-check-circle fa-2x"></i>
+                </div>
+                <h4 class="card-title">142</h4>
+                <p class="card-text text-muted">Delivered</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Orders Table -->
+        <div class="card admin-card">
+          <div class="card-header bg-light d-flex justify-content-between align-items-center">
+            <h5 class="card-title mb-0">
+              <i class="fas fa-list me-2"></i>Recent Orders
+            </h5>
+            <input type="search" class="form-control w-auto" placeholder="Search orders..." id="search-orders">
+          </div>
+          <div class="card-body">
+            <div class="table-responsive">
+              <table class="table table-hover">
+                <thead class="table-light">
+                  <tr>
+                    <th>Order ID</th>
+                    <th>Customer</th>
+                    <th>Products</th>
+                    <th>Total</th>
+                    <th>Status</th>
+                    <th>Date</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <!-- Alpha Issa -->
+                  <tr>
+                    <td><span class="fw-bold">#12345</span></td>
+                    <td>
+                      <div>
+                        <h6 class="mb-0">Alpha Issa</h6>
+                        <small class="text-muted">issaalpha67@gmail.com</small>
+                      </div>
+                    </td>
+                    <td>
+                      <div class="d-flex align-items-center">
+                        <img src="https://images.unsplash.com/photo-1541807084-5c52b6b3adef?w=30&h=30&fit=crop" class="rounded me-2" width="30" height="30" alt="Product">
+                        <div><small>MacBook Air M3</small></div>
+                      </div>
+                    </td>
+                    <td class="fw-bold">₹1,14,900</td>
+                    <td><span class="badge bg-info">Processing</span></td>
+                    <td><small>27 Sep, 2024</small><small class="text-muted d-block">2:15 PM</small></td>
+                    <td>
+                      <div class="btn-group btn-group-sm">
+                        <button class="btn btn-outline-primary" onclick="viewOrder('12345')" title="View"><i class="fas fa-eye"></i></button>
+                        <button class="btn btn-outline-primary" onclick="updateOrderStatus('12345', 'shipped')" title="Ship"><i class="fas fa-shipping-fast"></i></button>
+                        <button class="btn btn-outline-danger" onclick="cancelOrder('12345')" title="Cancel"><i class="fas fa-times"></i></button>
+                      </div>
+                    </td>
+                  </tr>
+
+                  <!-- Hameed Issa -->
+                  <tr>
+                    <td><span class="fw-bold">#12343</span></td>
+                    <td>
+                      <div>
+                        <h6 class="mb-0">Hameed Issa</h6>
+                        <small class="text-muted">issahameed30@gmail.com</small>
+                      </div>
+                    </td>
+                    <td>
+                      <div class="d-flex align-items-center">
+                        <img src="https://images.unsplash.com/photo-1544244015-0df4b3ffc6b0?w=30&h=30&fit=crop" class="rounded me-2" width="30" height="30" alt="Product">
+                        <div><small>iPad Pro 12.9</small><small class="text-muted d-block">+1 more item</small></div>
+                      </div>
+                    </td>
+                    <td class="fw-bold">₹1,14,800</td>
+                    <td><span class="badge bg-primary">Shipped</span></td>
+                    <td><small>26 Sep, 2024</small><small class="text-muted d-block">9:45 AM</small></td>
+                    <td>
+                      <div class="btn-group btn-group-sm">
+                        <button class="btn btn-outline-primary" onclick="viewOrder('12343')" title="View"><i class="fas fa-eye"></i></button>
+                        <button class="btn btn-outline-success" onclick="updateOrderStatus('12343', 'delivered')" title="Mark Delivered"><i class="fas fa-check"></i></button>
+                        <button class="btn btn-outline-info" onclick="trackOrder('12343')" title="Track"><i class="fas fa-map-marker-alt"></i></button>
+                      </div>
+                    </td>
+                  </tr>
+
+                  <!-- Hajj Issa -->
+                  <tr>
+                    <td><span class="fw-bold">#12342</span></td>
+                    <td>
+                      <div>
+                        <h6 class="mb-0">Hajj Issa</h6>
+                        <small class="text-muted">hajjissa31@gmail.com</small>
+                      </div>
+                    </td>
+                    <td>
+                      <div class="d-flex align-items-center">
+                        <img src="https://images.unsplash.com/photo-1600294037681-c80b4cb5b434?w=30&h=30&fit=crop" class="rounded me-2" width="30" height="30" alt="Product">
+                        <div><small>AirPods Pro 2nd Gen</small></div>
+                      </div>
+                    </td>
+                    <td class="fw-bold">₹24,900</td>
+                    <td><span class="badge bg-success">Delivered</span></td>
+                    <td><small>25 Sep, 2025</small><small class="text-muted d-block">4:20 PM</small></td>
+                    <td>
+                      <div class="btn-group btn-group-sm">
+                        <button class="btn btn-outline-primary" onclick="viewOrder('12342')" title="View"><i class="fas fa-eye"></i></button>
+                        <button class="btn btn-outline-success" disabled title="Completed"><i class="fas fa-check-circle"></i></button>
+                        <button class="btn btn-outline-info" onclick="generateInvoice('12342')" title="Invoice"><i class="fas fa-file-invoice"></i></button>
+                      </div>
+                    </td>
+                  </tr>
+
+                  <!-- John Doe -->
+                  <tr>
+                    <td><span class="fw-bold">#12346</span></td>
+                    <td>
+                      <div>
+                        <h6 class="mb-0">Hunter</h6>
+                        <small class="text-muted">hunterissa@gmail.com</small>
+                      </div>
+                    </td>
+                    <td>
+                      <div class="d-flex align-items-center">
+                        <img src="https://images.unsplash.com/photo-1592910147098-9ad2bd22e86e?w=30&h=30&fit=crop" class="rounded me-2" width="30" height="30" alt="Product">
+                        <div><small>iPhone 15 Pro</small><small class="text-muted d-block">+2 more items</small></div>
+                      </div>
+                    </td>
+                    <td class="fw-bold">₹1,89,997</td>
+                    <td><span class="badge bg-warning">Pending</span></td>
+                    <td><small>28 Sep, 2024</small><small class="text-muted d-block">10:30 AM</small></td>
+                    <td>
+                      <div class="btn-group btn-group-sm">
+                        <button class="btn btn-outline-primary" onclick="viewOrder('12346')" title="View"><i class="fas fa-eye"></i></button>
+                        <button class="btn btn-outline-success" onclick="updateOrderStatus('12346', 'processing')" title="Process"><i class="fas fa-cog"></i></button>
+                        <button class="btn btn-outline-danger" onclick="cancelOrder('12346')" title="Cancel"><i class="fas fa-times"></i></button>
+                      </div>
+                    </td>
+                  </tr>
+
+                  <!-- Jane Smith -->
+                  <tr>
+                    <td><span class="fw-bold">#12347</span></td>
+                    <td>
+                      <div>
+                        <h6 class="mb-0">carter</h6>
+                        <small class="text-muted">carterissa@gmail.com</small>
+                      </div>
+                    </td>
+                    <td>
+                      <div class="d-flex align-items-center">
+                        <img src="https://images.unsplash.com/photo-1600294037681-c80b4cb5b434?w=30&h=30&fit=crop" class="rounded me-2" width="30" height="30" alt="Product">
+                        <div><small>Apple Watch Ultra</small></div>
+                      </div>
+                    </td>
+                    <td class="fw-bold">₹89,900</td>
+                    <td><span class="badge bg-info">Processing</span></td>
+                    <td><small>28 Sep, 2024</small><small class="text-muted d-block">11:45 AM</small></td>
+                    <td>
+                      <div class="btn-group btn-group-sm">
+                        <button class="btn btn-outline-primary" onclick="viewOrder('12347')" title="View"><i class="fas fa-eye"></i></button>
+                        <button class="btn btn-outline-primary" onclick="updateOrderStatus('12347', 'shipped')" title="Ship"><i class="fas fa-shipping-fast"></i></button>
+                        <button class="btn btn-outline-danger" onclick="cancelOrder('12347')" title="Cancel"><i class="fas fa-times"></i></button>
+                      </div>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <!-- Pagination -->
+            <nav class="mt-4">
+              <ul class="pagination justify-content-center">
+                <li class="page-item disabled"><span class="page-link">Previous</span></li>
+                <li class="page-item active"><span class="page-link">1</span></li>
+                <li class="page-item"><a class="page-link" href="#">2</a></li>
+                <li class="page-item"><a class="page-link" href="#">3</a></li>
+                <li class="page-item"><a class="page-link" href="#">Next</a></li>
+              </ul>
+            </nav>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Order Details Modal -->
+  <div class="modal fade" id="orderDetailsModal" tabindex="-1">
+    <div class="modal-dialog modal-lg">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title">Order Details</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body" id="order-details-content">
+          <!-- Order details will be loaded here -->
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+          <button type="button" class="btn btn-primary" onclick="printOrder()"><i class="fas fa-print me-2"></i>Print</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div class="toast-container"></div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/js/bootstrap.bundle.min.js"></script>
+  <script src="../assets/js/app.js"></script>
+
+  <script>
+    function viewOrder(orderId) {
+      // Sample order data - in real app, fetch from server
+      const orderDetails = {
+        id: orderId,
+        customer: 'John Doe',
+        email: 'john@example.com',
+        date: '28 Sep, 2024',
+        status: 'pending',
+        items: [
+          { name: 'iPhone 15 Pro', price: 99999, qty: 1, image: 'https://images.unsplash.com/photo-1592910147098-9ad2bd22e86e?w=50&h=50&fit=crop' },
+          { name: 'AirPods Pro', price: 24900, qty: 2, image: 'https://images.unsplash.com/photo-1600294037681-c80b4cb5b434?w=50&h=50&fit=crop' }
+        ],
+        shipping: { address: '123 Main St, City, State 12345', method: 'Express Delivery', cost: 500 }
+      };
+
+      const subtotal = orderDetails.items.reduce((sum, item) => sum + (item.price * item.qty), 0);
+      const total = subtotal + orderDetails.shipping.cost;
+
+      document.getElementById('order-details-content').innerHTML = `
+        <div class="row">
+          <div class="col-md-6">
+            <h6 class="fw-bold mb-3">Order Information</h6>
+            <p><strong>Order ID:</strong> #${orderDetails.id}</p>
+            <p><strong>Date:</strong> ${orderDetails.date}</p>
+            <p><strong>Status:</strong> <span class="badge bg-warning text-dark">${orderDetails.status}</span></p>
+          </div>
+          <div class="col-md-6">
+            <h6 class="fw-bold mb-3">Customer Details</h6>
+            <p><strong>Name:</strong> ${orderDetails.customer}</p>
+            <p><strong>Email:</strong> ${orderDetails.email}</p>
+            <p><strong>Address:</strong> ${orderDetails.shipping.address}</p>
+          </div>
+        </div>
+
+        <h6 class="fw-bold mt-4 mb-3">Order Items</h6>
+        <div class="table-responsive">
+          <table class="table table-sm">
+            <thead>
+              <tr><th>Product</th><th>Price</th><th>Quantity</th><th>Total</th></tr>
+            </thead>
+            <tbody>
+              ${orderDetails.items.map(item => `
+                <tr>
+                  <td>
+                    <div class="d-flex align-items-center">
+                      <img src="${item.image}" class="rounded me-2" width="40" height="40" alt="${item.name}">
+                      ${item.name}
+                    </div>
+                  </td>
+                  <td>₹${item.price.toLocaleString()}</td>
+                  <td>${item.qty}</td>
+                  <td>₹${(item.price * item.qty).toLocaleString()}</td>
+                </tr>
+              `).join('')}
+            </tbody>
+          </table>
+        </div>
+
+        <div class="row mt-4">
+          <div class="col-md-6">
+            <h6 class="fw-bold">Shipping</h6>
+            <p>${orderDetails.shipping.method}<br>₹${orderDetails.shipping.cost.toLocaleString()}</p>
+          </div>
+          <div class="col-md-6 text-end">
+            <h6 class="fw-bold">Order Summary</h6>
+            <p><strong>Subtotal:</strong> ₹${subtotal.toLocaleString()}</p>
+            <p><strong>Shipping:</strong> ₹${orderDetails.shipping.cost.toLocaleString()}</p>
+            <h5><strong>Total:</strong> ₹${total.toLocaleString()}</h5>
+          </div>
+        </div>
+      `;
+
+      new bootstrap.Modal(document.getElementById('orderDetailsModal')).show();
+    }
+
+    function updateOrderStatus(orderId, status) {
+      showToast(`Order #${orderId} status updated to ${status}`);
+    }
+
+    function cancelOrder(orderId) {
+      if (confirm(`Are you sure you want to cancel order #${orderId}?`)) {
+        showToast(`Order #${orderId} cancelled`);
+      }
+    }
+
+    function trackOrder(orderId) {
+      showToast(`Tracking information for order #${orderId}`);
+    }
+
+    function generateInvoice(orderId) {
+      showToast(`Invoice generated for order #${orderId}`);
+    }
+
+    function exportOrders() {
+      showToast('Orders exported successfully');
+    }
+
+    function printOrder() {
+      window.print();
+    }
+
+    function showToast(message) {
+      const toast = document.createElement('div');
+      toast.className = 'toast align-items-center text-bg-primary border-0';
+      toast.role = 'alert';
+      toast.innerHTML = `<div class="d-flex"><div class="toast-body">${message}</div><button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast"></button></div>`;
+      document.querySelector('.toast-container').appendChild(toast);
+      new bootstrap.Toast(toast, { delay: 3000 }).show();
+    }
+  </script>
+</body>
+</html>

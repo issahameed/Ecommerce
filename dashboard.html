@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - TechStore</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="../assets/css/Pstyle.css" rel="stylesheet">
+</head>
+<body class="bg-light">
+    <div class="container-fluid">
+        <div class="row">
+            <!-- Sidebar -->
+            <div class="col-md-3 col-lg-2 px-0 admin-sidebar">
+                <div class="p-3">
+                    <h4 class="text-white mb-4">
+                        <i class="fas fa-cogs me-2"></i>Admin Panel
+                    </h4>
+                    <nav class="nav flex-column">
+                        <a class="nav-link admin-nav-link active" href="dashboard.html">
+                            <i class="fas fa-tachometer-alt me-2"></i>Dashboard
+                        </a>
+                        <a class="nav-link admin-nav-link" href="Dproducts.html">
+                            <i class="fas fa-box me-2"></i>Products
+                        </a>
+                        <a class="nav-link admin-nav-link" href="categories.html">
+                            <i class="fas fa-tags me-2"></i>Categories
+                        </a>
+                        <a class="nav-link admin-nav-link" href="orders.html">
+                            <i class="fas fa-shopping-cart me-2"></i>Orders
+                        </a>
+                        <a class="nav-link admin-nav-link" href="customers.html">
+                            <i class="fas fa-users me-2"></i>Customers
+                        </a>
+                        <hr class="text-white-50">
+                        <a class="nav-link admin-nav-link" href="../Pindex.html">
+                            <i class="fas fa-globe me-2"></i>Visit Store
+                        </a>
+                        <a class="nav-link admin-nav-link" href="../login.html">
+                            <i class="fas fa-sign-out-alt me-2"></i>Logout
+                        </a>
+                    </nav>
+                </div>
+            </div>
+            
+            <!-- Main Content -->
+            <div class="col-md-9 col-lg-10">
+                <!-- Header -->
+                <div class="admin-header p-4 mb-4">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <h1 class="h3 mb-0">Dashboard</h1>
+                            <p class="mb-0 opacity-75">Welcome back, Admin!</p>
+                        </div>
+                        <div>
+                            <span class="text-white-50">
+                                <i class="fas fa-calendar-alt me-2"></i>
+                                <span id="current-date"></span>
+                            </span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Stats Cards -->
+                <div class="row g-4 mb-4">
+                    <div class="col-md-6 col-lg-3">
+                        <div class="card admin-card text-center">
+                            <div class="card-body">
+                                <div class="d-grid gap-2">
+                                    <a href="products.html" class="btn btn-primary">
+                                        <i class="fas fa-plus me-2"></i>Add New Product
+                                    </a>
+                                    <a href="orders.html" class="btn btn-success">
+                                        <i class="fas fa-eye me-2"></i>View Orders
+                                    </a>
+                                    <a href="customers.html" class="btn btn-info">
+                                        <i class="fas fa-users me-2"></i>Manage Customers
+                                    </a>
+                                    <a href="categories.html" class="btn btn-warning">
+                                        <i class="fas fa-tags me-2"></i>Manage Categories
+                                    </a>
+                                </div>
+                                
+                                <hr>
+                                
+                                <!-- System Status -->
+                                <h6 class="text-muted mb-3">System Status</h6>
+                                <div class="mb-2">
+                                    <div class="d-flex justify-content-between">
+                                        <small>Server Status</small>
+                                        <small class="text-success">Online</small>
+                                    </div>
+                                    <div class="progress" style="height: 4px;">
+                                        <div class="progress-bar bg-success" style="width: 100%"></div>
+                                    </div>
+                                </div>
+                                
+                                <div class="mb-2">
+                                    <div class="d-flex justify-content-between">
+                                        <small>Database</small>
+                                        <small class="text-success">Connected</small>
+                                    </div>
+                                    <div class="progress" style="height: 4px;">
+                                        <div class="progress-bar bg-success" style="width: 100%"></div>
+                                    </div>
+                                </div>
+                                
+                                <div>
+                                    <div class="d-flex justify-content-between">
+                                        <small>Storage</small>
+                                        <small class="text-warning">75%</small>
+                                    </div>
+                                    <div class="progress" style="height: 4px;">
+                                        <div class="progress-bar bg-warning" style="width: 75%"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Top Products -->
+                <div class="row mt-4">
+                    <div class="col-12">
+                        <div class="card admin-card">
+                            <div class="card-header bg-light">
+                                <h5 class="card-title mb-0">
+                                    <i class="fas fa-star me-2"></i>Top Selling Products
+                                </h5>
+                            </div>
+                            <div class="card-body">
+                                <div class="table-responsive">
+                                    <table class="table table-hover">
+                                        <thead class="table-light">
+                                            <tr>
+                                                <th>Product</th>
+                                                <th>Category</th>
+                                                <th>Price</th>
+                                                <th>Sales</th>
+                                                <th>Revenue</th>
+                                                <th>Status</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody id="top-products">
+                                            <tr>
+                                                <td>
+                                                    <div class="d-flex align-items-center">
+                                                        <img src="https://images.unsplash.com/photo-1592910147098-9ad2bd22e86e?w=50&h=50&fit=crop" 
+                                                             class="rounded me-2" width="40" height="40" alt="Product">
+                                                        <div>
+                                                            <h6 class="mb-0">iPhone 15 Pro</h6>
+                                                            <small class="text-muted">Latest iPhone</small>
+                                                        </div>
+                                                    </div>
+                                                </td>
+                                                <td><span class="badge bg-primary">Smartphones</span></td>
+                                                <td>₹99,999</td>
+                                                <td>45</td>
+                                                <td>₹44,99,955</td>
+                                                <td><span class="badge bg-success">In Stock</span></td>
+                                            </tr>
+                                            <tr>
+                                                <td>
+                                                    <div class="d-flex align-items-center">
+                                                        <img src="https://images.unsplash.com/photo-1541807084-5c52b6b3adef?w=50&h=50&fit=crop" 
+                                                             class="rounded me-2" width="40" height="40" alt="Product">
+                                                        <div>
+                                                            <h6 class="mb-0">MacBook Air M3</h6>
+                                                            <small class="text-muted">Supercharged by M3</small>
+                                                        </div>
+                                                    </div>
+                                                </td>
+                                                <td><span class="badge bg-secondary">Laptops</span></td>
+                                                <td>₹1,14,900</td>
+                                                <td>32</td>
+                                                <td>₹36,76,800</td>
+                                                <td><span class="badge bg-success">In Stock</span></td>
+                                            </tr>
+                                            <tr>
+                                                <td>
+                                                    <div class="d-flex align-items-center">
+                                                        <img src="https://images.unsplash.com/photo-1544244015-0df4b3ffc6b0?w=50&h=50&fit=crop" 
+                                                             class="rounded me-2" width="40" height="40" alt="Product">
+                                                        <div>
+                                                            <h6 class="mb-0">iPad Pro 12.9</h6>
+                                                            <small class="text-muted">Most advanced iPad</small>
+                                                        </div>
+                                                    </div>
+                                                </td>
+                                                <td><span class="badge bg-info">Tablets</span></td>
+                                                <td>₹89,900</td>
+                                                <td>28</td>
+                                                <td>₹25,17,200</td>
+                                                <td><span class="badge bg-warning">Low Stock</span></td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/js/bootstrap.bundle.min.js"></script>
+    <script src="../assets/js/app.js"></script>
+    
+    <script>
+        // Dashboard specific JavaScript
+        document.addEventListener('DOMContentLoaded', function() {
+            // Set current date
+            const currentDate = new Date().toLocaleDateString('en-US', {
+                year: 'numeric',
+                month: 'long',
+                day: 'numeric'
+            });
+            document.getElementById('current-date').textContent = currentDate;
+            
+            // Load dashboard stats
+            loadDashboardStats();
+        });
+        
+        function loadDashboardStats() {
+            // Get data from localStorage
+            const adminProducts = JSON.parse(localStorage.getItem('adminProducts') || '[]');
+            const users = JSON.parse(localStorage.getItem('users') || '[]');
+            
+            // Update stats
+            document.getElementById('total-products').textContent = adminProducts.length + 6; // Include default products
+            document.getElementById('total-orders').textContent = Math.floor(Math.random() * 50) + 20;
+            document.getElementById('total-customers').textContent = users.length + Math.floor(Math.random() * 100) + 50;
+            
+            // Calculate revenue
+            const baseRevenue = 1250000; // Base revenue
+            const additionalRevenue = adminProducts.reduce((total, product) => total + (product.price * 5), 0);
+            document.getElementById('total-revenue').textContent = '₹' + (baseRevenue + additionalRevenue).toLocaleString('en-IN');
+        }
+    </script>
+</body>
+</html>text-primary mb-3">
+                                    <i class="fas fa-box fa-2x"></i>
+                                </div>
+                                <h3 class="card-title" id="total-products">0</h3>
+                                <p class="card-text text-muted">Total Products</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="col-md-6 col-lg-3">
+                        <div class="card admin-card text-center">
+                            <div class="card-body">
+                                <div class="text-success mb-3">
+                                    <i class="fas fa-shopping-cart fa-2x"></i>
+                                </div>
+                                <h3 class="card-title" id="total-orders">0</h3>
+                                <p class="card-text text-muted">Total Orders</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="col-md-6 col-lg-3">
+                        <div class="card admin-card text-center">
+                            <div class="card-body">
+                                <div class="text-warning mb-3">
+                                    <i class="fas fa-users fa-2x"></i>
+                                </div>
+                                <h3 class="card-title" id="total-customers">0</h3>
+                                <p class="card-text text-muted">Total Customers</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="col-md-6 col-lg-3">
+                        <div class="card admin-card text-center">
+                            <div class="card-body">
+                                <div class="text-danger mb-3">
+                                    <i class="fas fa-rupee-sign fa-2x"></i>
+                                </div>
+                                <h3 class="card-title" id="total-revenue">₹0</h3>
+                                <p class="card-text text-muted">Total Revenue</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Charts and Recent Activity -->
+                <div class="row g-4">
+                    <!-- Recent Orders -->
+                    <div class="col-lg-8">
+                        <div class="card admin-card">
+                            <div class="card-header bg-light">
+                                <h5 class="card-title mb-0">
+                                    <i class="fas fa-clock me-2"></i>Recent Activity
+                                </h5>
+                            </div>
+                            <div class="card-body">
+                                <div id="recent-activity">
+                                    <div class="d-flex align-items-center mb-3 p-3 bg-light rounded">
+                                        <div class="text-success me-3">
+                                            <i class="fas fa-plus-circle fa-lg"></i>
+                                        </div>
+                                        <div class="flex-grow-1">
+                                            <h6 class="mb-1">New Product Added</h6>
+                                            <small class="text-muted">iPhone 15 Pro was added to inventory</small>
+                                        </div>
+                                        <small class="text-muted">2 hours ago</small>
+                                    </div>
+                                    
+                                    <div class="d-flex align-items-center mb-3 p-3 bg-light rounded">
+                                        <div class="text-primary me-3">
+                                            <i class="fas fa-shopping-cart fa-lg"></i>
+                                        </div>
+                                        <div class="flex-grow-1">
+                                            <h6 class="mb-1">New Order Received</h6>
+                                            <small class="text-muted">Order #12345 for ₹89,999</small>
+                                        </div>
+                                        <small class="text-muted">4 hours ago</small>
+                                    </div>
+                                    
+                                    <div class="d-flex align-items-center mb-3 p-3 bg-light rounded">
+                                        <div class="text-warning me-3">
+                                            <i class="fas fa-user-plus fa-lg"></i>
+                                        </div>
+                                        <div class="flex-grow-1">
+                                            <h6 class="mb-1">New Customer Registration</h6>
+                                            <small class="text-muted">John Doe joined TechStore</small>
+                                        </div>
+                                        <small class="text-muted">6 hours ago</small>
+                                    </div>
+                                    
+                                    <div class="d-flex align-items-center p-3 bg-light rounded">
+                                        <div class="text-info me-3">
+                                            <i class="fas fa-edit fa-lg"></i>
+                                        </div>
+                                        <div class="flex-grow-1">
+                                            <h6 class="mb-1">Product Updated</h6>
+                                            <small class="text-muted">MacBook Air M3 price updated</small>
+                                        </div>
+                                        <small class="text-muted">1 day ago</small>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Quick Actions -->
+                    <div class="col-lg-4">
+                        <div class="card admin-card">
+                            <div class="card-header bg-light">
+                                <h5 class="card-title mb-0">
+                                    <i class="fas fa-bolt me-2"></i>Quick Actions
+                                </h5>
+                            </div>
+                            <div class="card-body">
+                                <div class="

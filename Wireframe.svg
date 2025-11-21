@@ -1,0 +1,269 @@
+<svg viewBox="0 0 800 1200" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <style>
+      .wireframe-text { font-family: Arial, sans-serif; font-size: 10px; fill: #333; }
+      .title-text { font-family: Arial, sans-serif; font-size: 14px; fill: #000; font-weight: bold; }
+      .heading-text { font-family: Arial, sans-serif; font-size: 12px; fill: #000; font-weight: bold; }
+      .wireframe-box { fill: none; stroke: #333; stroke-width: 2; }
+      .wireframe-box-filled { fill: #f0f0f0; stroke: #333; stroke-width: 2; }
+      .dashed-box { fill: none; stroke: #666; stroke-width: 1; stroke-dasharray: 5,5; }
+      .annotation-line { stroke: #999; stroke-width: 1; }
+      .page-border { fill: none; stroke: #000; stroke-width: 3; }
+    </style>
+  </defs>
+  
+  <!-- Page Title -->
+  <text x="400" y="25" text-anchor="middle" class="title-text" font-size="18">TechStore E-commerce Website - Wireframes</text>
+  <text x="400" y="45" text-anchor="middle" class="wireframe-text">HTML | CSS | Bootstrap | Tailwind | JavaScript | FontAwesome</text>
+  
+  <!-- Homepage Wireframe -->
+  <g transform="translate(50, 70)">
+    <!-- Page Border -->
+    <rect x="0" y="0" width="300" height="400" class="page-border"/>
+    
+    <!-- Page Title -->
+    <text x="150" y="20" text-anchor="middle" class="heading-text">1. HOMEPAGE</text>
+    
+    <!-- Navigation Bar -->
+    <rect x="10" y="35" width="280" height="30" class="wireframe-box"/>
+    <text x="20" y="52" class="wireframe-text">TechStore</text>
+    <text x="150" y="52" text-anchor="middle" class="wireframe-text">Home | Products | About | Contact</text>
+    <circle cx="250" cy="50" r="8" class="wireframe-box"/>
+    <text x="250" y="53" text-anchor="middle" class="wireframe-text" font-size="8">3</text>
+    <text x="270" y="52" class="wireframe-text">Cart | Login</text>
+    
+    <!-- Hero Section -->
+    <rect x="10" y="75" width="280" height="80" class="wireframe-box"/>
+    <text x="150" y="105" text-anchor="middle" class="wireframe-text">HERO BANNER</text>
+    <text x="150" y="120" text-anchor="middle" class="wireframe-text">"Welcome to TechStore"</text>
+    <text x="150" y="135" text-anchor="middle" class="wireframe-text">"Your Electronics Store"</text>
+    <rect x="120" y="140" width="60" height="15" class="wireframe-box"/>
+    <text x="150" y="150" text-anchor="middle" class="wireframe-text" font-size="8">Shop Now</text>
+    
+    <!-- Featured Products Label -->
+    <text x="15" y="175" class="heading-text">Featured Products</text>
+    
+    <!-- Product Grid (2x2) -->
+    <rect x="10" y="185" width="65" height="80" class="wireframe-box"/>
+    <rect x="80" y="185" width="65" height="80" class="wireframe-box"/>
+    <rect x="150" y="185" width="65" height="80" class="wireframe-box"/>
+    <rect x="220" y="185" width="65" height="80" class="wireframe-box"/>
+    
+    <!-- Product Card Content -->
+    <rect x="20" y="195" width="45" height="30" class="dashed-box"/>
+    <text x="42" y="213" text-anchor="middle" class="wireframe-text" font-size="8">IMG</text>
+    <text x="42" y="235" text-anchor="middle" class="wireframe-text" font-size="8">Laptop</text>
+    <text x="42" y="245" text-anchor="middle" class="wireframe-text" font-size="8">$999</text>
+    <rect x="25" y="250" width="35" height="10" class="wireframe-box"/>
+    <text x="42" y="257" text-anchor="middle" class="wireframe-text" font-size="7">Add Cart</text>
+    
+    <!-- Similar for other cards -->
+    <rect x="90" y="195" width="45" height="30" class="dashed-box"/>
+    <text x="112" y="213" text-anchor="middle" class="wireframe-text" font-size="8">IMG</text>
+    <text x="112" y="235" text-anchor="middle" class="wireframe-text" font-size="8">Phone</text>
+    <text x="112" y="245" text-anchor="middle" class="wireframe-text" font-size="8">$699</text>
+    <rect x="95" y="250" width="35" height="10" class="wireframe-box"/>
+    
+    <rect x="160" y="195" width="45" height="30" class="dashed-box"/>
+    <text x="182" y="213" text-anchor="middle" class="wireframe-text" font-size="8">IMG</text>
+    <text x="182" y="235" text-anchor="middle" class="wireframe-text" font-size="8">Headphones</text>
+    <text x="182" y="245" text-anchor="middle" class="wireframe-text" font-size="8">$199</text>
+    
+    <rect x="230" y="195" width="45" height="30" class="dashed-box"/>
+    <text x="252" y="213" text-anchor="middle" class="wireframe-text" font-size="8">IMG</text>
+    <text x="252" y="235" text-anchor="middle" class="wireframe-text" font-size="8">Gaming</text>
+    <text x="252" y="245" text-anchor="middle" class="wireframe-text" font-size="8">$499</text>
+    
+    <!-- Footer -->
+    <rect x="10" y="280" width="280" height="60" class="wireframe-box-filled"/>
+    <text x="50" y="300" class="wireframe-text">Quick Links</text>
+    <text x="50" y="312" class="wireframe-text" font-size="8">Home | Products</text>
+    <text x="50" y="322" class="wireframe-text" font-size="8">About | Contact</text>
+    
+    <text x="150" y="300" class="wireframe-text">Categories</text>
+    <text x="150" y="312" class="wireframe-text" font-size="8">Laptops | Phones</text>
+    <text x="150" y="322" class="wireframe-text" font-size="8">Accessories</text>
+    
+    <text x="220" y="300" class="wireframe-text">Contact</text>
+    <text x="220" y="312" class="wireframe-text" font-size="8">📞 +1234567890</text>
+    <text x="220" y="322" class="wireframe-text" font-size="8">✉ info@techstore.com</text>
+    <text x="220" y="332" class="wireframe-text" font-size="8">🏠 University Hostel</text>
+    
+    <!-- Annotations -->
+    <text x="320" y="50" class="wireframe-text" font-size="9">← Cart badge shows</text>
+    <text x="320" y="62" class="wireframe-text" font-size="9">   item count (#cart-count)</text>
+    
+    <text x="320" y="115" class="wireframe-text" font-size="9">← Hero with CTA button</text>
+    
+    <text x="320" y="220" class="wireframe-text" font-size="9">← Product cards</text>
+    <text x="320" y="232" class="wireframe-text" font-size="9">   click to details page</text>
+  </g>
+  
+  <!-- Products Page Wireframe -->
+  <g transform="translate(420, 70)">
+    <!-- Page Border -->
+    <rect x="0" y="0" width="330" height="400" class="page-border"/>
+    
+    <!-- Page Title -->
+    <text x="165" y="20" text-anchor="middle" class="heading-text">2. PRODUCTS PAGE</text>
+    
+    <!-- Navigation Bar -->
+    <rect x="10" y="35" width="310" height="30" class="wireframe-box"/>
+    <text x="20" y="52" class="wireframe-text">TechStore</text>
+    <text x="165" y="52" text-anchor="middle" class="wireframe-text">Home | Products | About | Contact</text>
+    <text x="290" y="52" class="wireframe-text">Cart | Login</text>
+    
+    <!-- Sidebar Filters -->
+    <rect x="10" y="75" width="70" height="200" class="wireframe-box"/>
+    <text x="20" y="90" class="wireframe-text" font-weight="bold">FILTERS</text>
+    
+    <text x="20" y="105" class="wireframe-text">Category:</text>
+    <rect x="20" y="110" width="8" height="8" class="wireframe-box"/>
+    <text x="32" y="118" class="wireframe-text" font-size="8">Laptops</text>
+    <rect x="20" y="125" width="8" height="8" class="wireframe-box"/>
+    <text x="32" y="133" class="wireframe-text" font-size="8">Phones</text>
+    <rect x="20" y="140" width="8" height="8" class="wireframe-box"/>
+    <text x="32" y="148" class="wireframe-text" font-size="8">Accessories</text>
+    
+    <text x="20" y="165" class="wireframe-text">Price Range:</text>
+    <rect x="20" y="170" width="8" height="8" class="wireframe-box"/>
+    <text x="32" y="178" class="wireframe-text" font-size="8">$0-200</text>
+    <rect x="20" y="185" width="8" height="8" class="wireframe-box"/>
+    <text x="32" y="193" class="wireframe-text" font-size="8">$200-500</text>
+    <rect x="20" y="200" width="8" height="8" class="wireframe-box"/>
+    <text x="32" y="208" class="wireframe-text" font-size="8">$500+</text>
+    
+    <!-- Main Products Area -->
+    <rect x="90" y="75" width="230" height="200" class="wireframe-box"/>
+    <text x="100" y="90" class="heading-text">All Products</text>
+    
+    <!-- Products Grid 3x2 -->
+    <rect x="100" y="100" width="65" height="60" class="wireframe-box"/>
+    <rect x="175" y="100" width="65" height="60" class="wireframe-box"/>
+    <rect x="250" y="100" width="65" height="60" class="wireframe-box"/>
+    <rect x="100" y="170" width="65" height="60" class="wireframe-box"/>
+    <rect x="175" y="170" width="65" height="60" class="wireframe-box"/>
+    <rect x="250" y="170" width="65" height="60" class="wireframe-box"/>
+    
+    <!-- Product Card Details -->
+    <rect x="105" y="105" width="55" height="25" class="dashed-box"/>
+    <text x="132" y="120" text-anchor="middle" class="wireframe-text" font-size="8">PRODUCT</text>
+    <text x="132" y="140" text-anchor="middle" class="wireframe-text" font-size="8">Name</text>
+    <text x="132" y="150" text-anchor="middle" class="wireframe-text" font-size="8">$Price</text>
+    
+    <!-- Footer -->
+    <rect x="10" y="285" width="310" height="50" class="wireframe-box-filled"/>
+    <text x="165" y="305" text-anchor="middle" class="wireframe-text">Footer Content Same as Homepage</text>
+    
+    <!-- Annotations -->
+    <line x1="85" y1="150" x2="350" y2="150" class="annotation-line"/>
+    <text x="355" y="145" class="wireframe-text" font-size="9">Sidebar filters products</text>
+    <text x="355" y="155" class="wireframe-text" font-size="9">by category and price</text>
+  </g>
+  
+  <!-- Product Details Page -->
+  <g transform="translate(50, 500)">
+    <!-- Page Border -->
+    <rect x="0" y="0" width="700" height="350" class="page-border"/>
+    
+    <!-- Page Title -->
+    <text x="350" y="20" text-anchor="middle" class="heading-text">3. PRODUCT DETAILS PAGE</text>
+    
+    <!-- Navigation Bar -->
+    <rect x="10" y="35" width="680" height="30" class="wireframe-box"/>
+    <text x="20" y="52" class="wireframe-text">TechStore</text>
+    <text x="350" y="52" text-anchor="middle" class="wireframe-text">Home | Products | About | Contact</text>
+    <circle cx="600" cy="50" r="8" class="wireframe-box"/>
+    <text x="600" y="53" text-anchor="middle" class="wireframe-text" font-size="8">4</text>
+    <text x="650" y="52" class="wireframe-text">Cart | Login</text>
+    
+    <!-- Product Image -->
+    <rect x="20" y="80" width="300" height="200" class="wireframe-box"/>
+    <text x="170" y="170" text-anchor="middle" class="wireframe-text">LARGE PRODUCT</text>
+    <text x="170" y="185" text-anchor="middle" class="wireframe-text">IMAGE</text>
+    <text x="170" y="200" text-anchor="middle" class="wireframe-text">(Dynamic Content)</text>
+    
+    <!-- Product Information -->
+    <rect x="340" y="80" width="340" height="200" class="wireframe-box"/>
+    
+    <text x="350" y="100" class="heading-text">Product Name (Dynamic)</text>
+    <text x="350" y="120" class="wireframe-text" fill="#007bff" font-size="16">$999.99</text>
+    
+    <text x="350" y="140" class="wireframe-text">Product description loaded</text>
+    <text x="350" y="152" class="wireframe-text">dynamically using JavaScript...</text>
+    
+    <text x="350" y="175" class="wireframe-text">Quantity:</text>
+    <rect x="400" y="168" width="15" height="15" class="wireframe-box"/>
+    <text x="407" y="178" text-anchor="middle" class="wireframe-text" font-size="8">-</text>
+    <rect x="420" y="168" width="25" height="15" class="wireframe-box"/>
+    <text x="432" y="178" text-anchor="middle" class="wireframe-text" font-size="8">1</text>
+    <rect x="450" y="168" width="15" height="15" class="wireframe-box"/>
+    <text x="457" y="178" text-anchor="middle" class="wireframe-text" font-size="8">+</text>
+    
+    <rect x="350" y="195" width="100" height="25" class="wireframe-box" fill="#007bff" stroke="#007bff"/>
+    <text x="400" y="210" text-anchor="middle" class="wireframe-text" fill="white">Add to Cart</text>
+    
+    <rect x="460" y="195" width="80" height="25" class="wireframe-box" fill="#28a745" stroke="#28a745"/>
+    <text x="500" y="210" text-anchor="middle" class="wireframe-text" fill="white">Buy Now</text>
+    
+    <text x="350" y="240" class="wireframe-text">Specifications:</text>
+    <text x="350" y="252" class="wireframe-text" font-size="8">• Processor: Intel i7</text>
+    <text x="350" y="262" class="wireframe-text" font-size="8">• RAM: 16GB</text>
+    <text x="350" y="272" class="wireframe-text" font-size="8">• Storage: 1TB SSD</text>
+    
+    <!-- Toast Notification -->
+    <rect x="580" y="50" width="100" height="25" class="wireframe-box" fill="#d4edda" stroke="#28a745"/>
+    <text x="630" y="65" text-anchor="middle" class="wireframe-text" fill="#155724" font-size="8">✓ Added to Cart!</text>
+    
+    <!-- Footer -->
+    <rect x="10" y="290" width="680" height="50" class="wireframe-box-filled"/>
+    <text x="350" y="315" text-anchor="middle" class="wireframe-text">Footer with Contact Info, Links, Categories</text>
+    
+    <!-- Annotations -->
+    <line x1="170" y1="290" x2="170" y2="320" class="annotation-line"/>
+    <text x="100" y="335" class="wireframe-text" font-size="9">JavaScript loads product data dynamically</text>
+    
+    <line x1="432" y1="190" x2="432" y2="320" class="annotation-line"/>
+    <text x="380" y="335" class="wireframe-text" font-size="9">Quantity selector with +/- buttons</text>
+    
+    <line x1="630" y1="80" x2="630" y2="320" class="annotation-line"/>
+    <text x="580" y="335" class="wireframe-text" font-size="9">Toast notification appears after adding to cart</text>
+  </g>
+  
+  <!-- Technical Notes -->
+  <g transform="translate(50, 880)">
+    <rect x="0" y="0" width="700" height="280" class="wireframe-box" fill="#f9f9f9"/>
+    <text x="350" y="20" text-anchor="middle" class="heading-text">TECHNICAL IMPLEMENTATION NOTES</text>
+    
+    <text x="20" y="45" class="heading-text">Key JavaScript Functions:</text>
+    <text x="20" y="60" class="wireframe-text">• updateCartCount() - Updates badge number</text>
+    <text x="20" y="75" class="wireframe-text">• addToCart(productId) - Adds items to cart array</text>
+    <text x="20" y="90" class="wireframe-text">• showToast(message) - Display notifications</text>
+    <text x="20" y="105" class="wireframe-text">• loadProductDetails(id) - Dynamic content loading</text>
+    <text x="20" y="120" class="wireframe-text">• filterProducts() - Filter by category/price</text>
+    
+    <text x="370" y="45" class="heading-text">UI Framework Features:</text>
+    <text x="370" y="60" class="wireframe-text">• Bootstrap grid system for responsive layout</text>
+    <text x="370" y="75" class="wireframe-text">• Tailwind utility classes for styling</text>
+    <text x="370" y="90" class="wireframe-text">• FontAwesome icons for cart, user, contact</text>
+    <text x="370" y="105" class="wireframe-text">• CSS3 animations for hover effects</text>
+    <text x="370" y="120" class="wireframe-text">• Media queries for mobile responsiveness</text>
+    
+    <text x="20" y="150" class="heading-text">Data Structure:</text>
+    <text x="20" y="165" class="wireframe-text">• Products array with id, name, price, image, description</text>
+    <text x="20" y="180" class="wireframe-text">• Cart array stored in localStorage</text>
+    <text x="20" y="195" class="wireframe-text">• Categories for filtering functionality</text>
+    
+    <text x="370" y="150" class="heading-text">User Interactions:</text>
+    <text x="370" y="165" class="wireframe-text">• Click product card → Navigate to details page</text>
+    <text x="370" y="180" class="wireframe-text">• Add to cart → Update count + show toast</text>
+    <text x="370" y="195" class="wireframe-text">• Filter checkboxes → Update product display</text>
+    <text x="370" y="210" class="wireframe-text">• Quantity +/- → Update input value</text>
+    
+    <text x="20" y="230" class="heading-text">Responsive Breakpoints:</text>
+    <text x="20" y="245" class="wireframe-text">• Mobile: 1 column product grid, hamburger menu</text>
+    <text x="20" y="260" class="wireframe-text">• Tablet: 2 columns, collapsible sidebar</text>
+    <text x="370" y="245" class="wireframe-text">• Desktop: 4 columns, full sidebar visible</text>
+    <text x="370" y="260" class="wireframe-text">• Product details: stacked on mobile, side-by-side on desktop</text>
+  </g>
+</svg>

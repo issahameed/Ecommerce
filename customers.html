@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Customer Management - Admin Panel</title>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="../assets/css/Pstyle.css" rel="stylesheet">
+  <style>
+    /* small safety: ensure toast container is visible */
+    .toast-container { position: fixed; top: 1rem; right: 1rem; z-index: 2000; }
+  </style>
+</head>
+<body class="bg-light">
+  <div class="container-fluid">
+    <div class="row">
+      <!-- Sidebar -->
+      <div class="col-md-3 col-lg-2 px-0 admin-sidebar">
+        <div class="p-3">
+          <h4 class="text-white mb-4"><i class="fas fa-cogs me-2"></i>Admin Panel</h4>
+          <nav class="nav flex-column">
+            <a class="nav-link admin-nav-link" href="dashboard.html"><i class="fas fa-tachometer-alt me-2"></i>Dashboard</a>
+            <a class="nav-link admin-nav-link" href="Dproducts.html"><i class="fas fa-box me-2"></i>Products</a>
+            <a class="nav-link admin-nav-link" href="categories.html"><i class="fas fa-tags me-2"></i>Categories</a>
+            <a class="nav-link admin-nav-link" href="orders.html"><i class="fas fa-shopping-cart me-2"></i>Orders</a>
+            <a class="nav-link admin-nav-link active" href="customers.html"><i class="fas fa-users me-2"></i>Customers</a>
+            <hr class="text-white-50">
+            <a class="nav-link admin-nav-link" href="../Pindex.html"><i class="fas fa-globe me-2"></i>Visit Store</a>
+            <a class="nav-link admin-nav-link" href="../login.html"><i class="fas fa-sign-out-alt me-2"></i>Logout</a>
+          </nav>
+        </div>
+      </div>
+
+      <!-- Main Content -->
+      <div class="col-md-9 col-lg-10">
+        <!-- Header -->
+        <div class="admin-header p-4 mb-4">
+          <div class="d-flex justify-content-between align-items-center">
+            <div>
+              <h1 class="h3 mb-0">Customer Management</h1>
+              <p class="mb-0 opacity-75">Manage customer accounts and information</p>
+            </div>
+            <div class="d-flex gap-2">
+              <select class="form-select" id="customer-filter">
+                <option value="">All Customers</option>
+                <option value="active">Active</option>
+                <option value="inactive">Inactive</option>
+                <option value="vip">VIP</option>
+              </select>
+              <button class="btn btn-light" id="export-btn"><i class="fas fa-download me-2"></i>Export</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Customer Stats -->
+        <div class="row g-4 mb-4">
+          <div class="col-md-3">
+            <div class="card admin-card text-center">
+              <div class="card-body">
+                <div class="text-primary mb-2"><i class="fas fa-users fa-2x"></i></div>
+                <h4 class="card-title" id="total-customers-count">0</h4>
+                <p class="card-text text-muted">Total Customers</p>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-3">
+            <div class="card admin-card text-center">
+              <div class="card-body">
+                <div class="text-success mb-2"><i class="fas fa-user-check fa-2x"></i></div>
+                <h4 class="card-title">89</h4>
+                <p class="card-text text-muted">Active Users</p>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-3">
+            <div class="card admin-card text-center">
+              <div class="card-body">
+                <div class="text-warning mb-2"><i class="fas fa-crown fa-2x"></i></div>
+                <h4 class="card-title">12</h4>
+                <p class="card-text text-muted">VIP Customers</p>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-3">
+            <div class="card admin-card text-center">
+              <div class="card-body">
+                <div class="text-info mb-2"><i class="fas fa-user-plus fa-2x"></i></div>
+                <h4 class="card-title">8</h4>
+                <p class="card-text text-muted">New This Month</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Customers Table -->
+        <div class="card admin-card">
+          <div class="card-header bg-light d-flex justify-content-between align-items-center">
+            <h5 class="card-title mb-0"><i class="fas fa-list me-2"></i>Customer List</h5>
+            <input type="search" class="form-control w-auto" placeholder="Search customers..." id="search-customers">
+          </div>
+          <div class="card-body">
+            <div class="table-responsive">
+              <table class="table table-hover">
+                <thead class="table-light">
+                  <tr>
+                    <th>Customer</th>
+                    <th>Email</th>
+                    <th>Orders</th>
+                    <th>Total Spent</th>
+                    <th>Status</th>
+                    <th>Joined</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="customers-table-body">
+                  <!-- will be rendered by JS -->
+                </tbody>
+              </table>
+            </div>
+
+            <!-- Pagination -->
+            <nav class="mt-4">
+              <ul class="pagination justify-content-center">
+                <li class="page-item disabled"><span class="page-link">Previous</span></li>
+                <li class="page-item active"><span class="page-link">1</span></li>
+                <li class="page-item"><a class="page-link" href="#">2</a></li>
+                <li class="page-item"><a class="page-link" href="#">3</a></li>
+                <li class="page-item"><a class="page-link" href="#">Next</a></li>
+              </ul>
+            </nav>
+
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Customer Details Modal -->
+  <div class="modal fade" id="customerDetailsModal" tabindex="-1">
+    <div class="modal-dialog modal-lg">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title">Customer Details</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body" id="customer-details-content"></div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+          <button type="button" class="btn btn-primary" id="send-promo-btn"><i class="fas fa-envelope me-2"></i>Send Promo</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div class="toast-container"></div>
+
+  <!-- Keep app.js if you need it, but if the page is blank try commenting it out (it can throw JS errors). -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/js/bootstrap.bundle.min.js"></script>
+  <!-- <script src="../assets/js/app.js"></script> -->
+
+  <script>
+    // Robust script: parse localStorage safely, use demo data if missing/broken, and render table.
+    (function () {
+      console.log('Customer page script starting...');
+      const demoUsers = [
+        { name: 'Alpha Issa', email: 'issaalpha67@gmail.com', orders: 8, totalSpent: 456789, status: 'Active', joined: '15 Jan, 2025', type: 'Premium Customer' },
+        { name: 'Hameed Issa', email: 'issahameed30@gmail.com', orders: 15, totalSpent: 1234567, status: 'VIP', joined: '22 Dec, 2024', type: 'VIP Customer' },
+        { name: 'Donny Matanda', email: 'matandadonny@gmail.com', orders: 3, totalSpent: 189456, status: 'Active', joined: '10 Mar, 2025', type: 'Regular Customer' }
+      ];
+
+      function safeParseUsers() {
+        const raw = localStorage.getItem('users');
+        if (!raw) return [];
+        try {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed)) return parsed;
+          console.warn('users in localStorage is not an array, ignoring it.');
+          return [];
+        } catch (err) {
+          console.error('Error parsing users from localStorage:', err);
+          return []; // gracefully degrade
+        }
+      }
+
+      function formatCurrency(n) {
+        return (n || 0).toLocaleString('en-IN');
+      }
+
+      function renderCustomers(customers) {
+        const tbody = document.getElementById('customers-table-body');
+        tbody.innerHTML = ''; // clear
+        customers.forEach((u, idx) => {
+          const row = document.createElement('tr');
+          row.innerHTML = `
+            <td>
+              <div class="d-flex align-items-center">
+                <div class="bg-secondary text-white rounded-circle d-flex align-items-center justify-content-center me-3" style="width:40px;height:40px;">
+                  <i class="fas fa-user"></i>
+                </div>
+                <div>
+                  <h6 class="mb-0">${escapeHtml(u.name)}</h6>
+                  <small class="text-muted">${escapeHtml(u.type || 'Customer')}</small>
+                </div>
+              </div>
+            </td>
+            <td>${escapeHtml(u.email)}</td>
+            <td><span class="badge bg-info">${u.orders || 0} Orders</span></td>
+            <td class="fw-bold">₹${formatCurrency(u.totalSpent)}</td>
+            <td><span class="badge ${u.status === 'VIP' ? 'bg-warning' : 'bg-success'}">${escapeHtml(u.status)}</span></td>
+            <td><small>${escapeHtml(u.joined || (new Date()).toLocaleDateString())}</small></td>
+            <td>
+              <div class="btn-group btn-group-sm">
+                <button class="btn btn-outline-primary" data-id="${idx}" data-action="view"><i class="fas fa-eye"></i></button>
+                <button class="btn btn-outline-info" data-id="${idx}" data-action="email"><i class="fas fa-envelope"></i></button>
+                <button class="btn btn-outline-warning" data-id="${idx}" data-action="edit"><i class="fas fa-edit"></i></button>
+              </div>
+            </td>
+          `;
+          tbody.appendChild(row);
+        });
+      }
+
+      function escapeHtml(str) {
+        if (!str && str !== 0) return '';
+        return String(str).replace(/[&<>"']/g, function (m) {
+          return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[m];
+        });
+      }
+
+      function loadCustomerStatsAndList() {
+        const stored = safeParseUsers();
+        const displayUsers = stored.length > 0 ? stored : demoUsers;
+        document.getElementById('total-customers-count').textContent = (displayUsers.length + 95).toString();
+        renderCustomers(displayUsers);
+        console.log('Rendered customers:', displayUsers);
+      }
+
+      // Event delegation for action buttons
+      document.addEventListener('click', function (ev) {
+        const btn = ev.target.closest('button[data-action]');
+        if (!btn) return;
+        const idx = btn.getAttribute('data-id');
+        const action = btn.getAttribute('data-action');
+        if (action === 'view') {
+          viewCustomer(idx);
+        } else if (action === 'email') {
+          sendEmail(idx);
+        } else if (action === 'edit') {
+          editCustomer(idx);
+        }
+      });
+
+      function viewCustomer(id) {
+        const stored = safeParseUsers();
+        const display = stored.length > 0 ? stored : demoUsers;
+        const u = display[id];
+        if (!u) return showToast('Customer not found');
+        const modalBody = document.getElementById('customer-details-content');
+        modalBody.innerHTML = `
+          <h5>${escapeHtml(u.name)}</h5>
+          <p><strong>Email:</strong> ${escapeHtml(u.email)}</p>
+          <p><strong>Orders:</strong> ${u.orders || 0}</p>
+          <p><strong>Total Spent:</strong> ₹${formatCurrency(u.totalSpent)}</p>
+          <p><strong>Status:</strong> ${escapeHtml(u.status)}</p>
+          <p><strong>Joined:</strong> ${escapeHtml(u.joined)}</p>
+        `;
+        new bootstrap.Modal(document.getElementById('customerDetailsModal')).show();
+      }
+
+      function sendEmail(id) {
+        showToast(`Email sent to customer row ${id}`);
+      }
+      function editCustomer(id) {
+        showToast(`Edit action for customer row ${id}`);
+      }
+
+      function sendPromotionalEmail() {
+        showToast('Promotional email sent (demo)');
+      }
+      document.getElementById('send-promo-btn').addEventListener('click', sendPromotionalEmail);
+
+      function exportCustomers() {
+        const stored = safeParseUsers();
+        const data = (stored.length > 0 ? stored : demoUsers);
+        const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'customers.json';
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        URL.revokeObjectURL(url);
+        showToast('Customer data exported');
+      }
+      document.getElementById('export-btn').addEventListener('click', exportCustomers);
+
+      function showToast(message) {
+        const container = document.querySelector('.toast-container');
+        const toast = document.createElement('div');
+        toast.className = 'toast align-items-center text-bg-primary border-0';
+        toast.role = 'alert';
+        toast.innerHTML = `<div class="d-flex"><div class="toast-body">${escapeHtml(message)}</div><button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast"></button></div>`;
+        container.appendChild(toast);
+        new bootstrap.Toast(toast, { delay: 3000 }).show();
+      }
+
+      // Search input (simple client-side filter)
+      document.getElementById('search-customers').addEventListener('input', function (e) {
+        const q = e.target.value.trim().toLowerCase();
+        const rows = Array.from(document.querySelectorAll('#customers-table-body tr'));
+        rows.forEach(r => {
+          r.style.display = r.textContent.toLowerCase().includes(q) ? '' : 'none';
+        });
+      });
+
+      // Init
+      loadCustomerStatsAndList();
+
+      // Helpful console hint
+      console.log('If the page is blank, open DevTools (F12) and check the Console for errors. If you see a parse error, run: localStorage.removeItem("users"); location.reload();');
+
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manage Products - Admin Panel</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="../assets/css/Pstyle.css" rel="stylesheet">
+</head>
+<body class="bg-light">
+    <div class="container-fluid">
+        <div class="row">
+            <!-- Sidebar -->
+            <div class="col-md-3 col-lg-2 px-0 admin-sidebar">
+                <div class="p-3">
+                    <h4 class="text-white mb-4">
+                        <i class="fas fa-cogs me-2"></i>Admin Panel
+                    </h4>
+                    <nav class="nav flex-column">
+                        <a class="nav-link admin-nav-link" href="dashboard.html">
+                            <i class="fas fa-tachometer-alt me-2"></i>Dashboard
+                        </a>
+                        <a class="nav-link admin-nav-link active" href="Dproducts.html">
+                            <i class="fas fa-box me-2"></i>Products
+                        </a>
+                        <a class="nav-link admin-nav-link" href="categories.html">
+                            <i class="fas fa-tags me-2"></i>Categories
+                        </a>
+                        <a class="nav-link admin-nav-link" href="orders.html">
+                            <i class="fas fa-shopping-cart me-2"></i>Orders
+                        </a>
+                        <a class="nav-link admin-nav-link" href="customers.html">
+                            <i class="fas fa-users me-2"></i>Customers
+                        </a>
+                        <hr class="text-white-50">
+                        <a class="nav-link admin-nav-link" href="../Pindex.html">
+                            <i class="fas fa-globe me-2"></i>Visit Store
+                        </a>
+                        <a class="nav-link admin-nav-link" href="../login.html">
+                            <i class="fas fa-sign-out-alt me-2"></i>Logout
+                        </a>
+                    </nav>
+                </div>
+            </div>
+            
+            <!-- Main Content -->
+            <div class="col-md-9 col-lg-10">
+                <!-- Header -->
+                <div class="admin-header p-4 mb-4">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <h1 class="h3 mb-0">Product Management</h1>
+                            <p class="mb-0 opacity-75">Add, edit, and manage your products</p>
+                        </div>
+                        <button class="btn btn-light" onclick="toggleAddProduct()">
+                            <i class="fas fa-plus me-2"></i>Add New Product
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Add Product Form (Hidden by default) -->
+                <div class="row mb-4 d-none" id="add-product-section">
+                    <div class="col-12">
+                        <div class="card admin-card">
+                            <div class="card-header bg-success text-white">
+                                <h5 class="card-title mb-0">
+                                    <i class="fas fa-plus me-2"></i>Add New Product
+                                </h5>
+                            </div>
+                            <div class="card-body">
+                                <form id="add-product-form">
+                                    <div class="row g-3">
+                                        <div class="col-md-6">
+                                            <label for="product-name" class="form-label">Product Name *</label>
+                                            <input type="text" class="form-control" id="product-name" required>
+                                        </div>
+                                        
+                                        <div class="col-md-6">
+                                            <label for="product-price" class="form-label">Price (₹) *</label>
+                                            <input type="number" class="form-control" id="product-price" min="1" required>
+                                        </div>
+                                        
+                                        <div class="col-md-6">
+                                            <label for="product-category" class="form-label">Category *</label>
+                                            <select class="form-select" id="product-category" required>
+                                                <option value="">Select Category</option>
+                                                <option value="smartphones">Smartphones</option>
+                                                <option value="laptops">Laptops</option>
+                                                <option value="tablets">Tablets</option>
+                                                <option value="accessories">Accessories</option>
+                                                <option value="gaming">Gaming</option>
+                                                <option value="audio">Audio</option>
+                                            </select>
+                                        </div>
+                                        
+                                        <div class="col-md-6">
+                                            <label for="product-image" class="form-label">Image URL</label>
+                                            <input type="url" class="form-control" id="product-image" placeholder="https://example.com/image.jpg">
+                                            <small class="text-muted">Leave empty for placeholder image</small>
+                                        </div>
+                                        
+                                        <div class="col-12">
+                                            <label for="product-description" class="form-label">Description *</label>
+                                            <textarea class="form-control" id="product-description" rows="3" required></textarea>
+                                        </div>
+                                        
+                                        <div class="col-md-6">
+                                            <label for="product-stock" class="form-label">Stock Quantity</label>
+                                            <input type="number" class="form-control" id="product-stock" min="0" value="10">
+                                        </div>
+                                        
+                                        <div class="col-md-6">
+                                            <label for="product-status" class="form-label">Status</label>
+                                            <select class="form-select" id="product-status">
+                                                <option value="true">In Stock</option>
+                                                <option value="false">Out of Stock</option>
+                                            </select>
+                                        </div>
+                                        
+                                        <div class="col-12">
+                                            <div class="d-flex gap-2">
+                                                <button type="submit" class="btn btn-success">
+                                                    <i class="fas fa-save me-2"></i>Add Product
+                                                </button>
+                                                <button type="button" class="btn btn-secondary" onclick="toggleAddProduct()">
+                                                    <i class="fas fa-times me-2"></i>Cancel
+                                                </button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Products List -->
+                <div class="row">
+                    <div class="col-12">
+                        <div class="card admin-card">
+                            <div class="card-header bg-light d-flex justify-content-between align-items-center">
+                                <h5 class="card-title mb-0">
+                                    <i class="fas fa-list me-2"></i>Product List
+                                </h5>
+                                <div class="d-flex gap-2">
+                                    <input type="search" class="form-control form-control-sm" placeholder="Search products..." id="search-products">
+                                    <select class="form-select form-select-sm w-auto" id="filter-category">
+                                        <option value="">All Categories</option>
+                                        <option value="smartphones">Smartphones</option>
+                                        <option value="laptops">Laptops</option>
+                                        <option value="tablets">Tablets</option>
+                                        <option value="accessories">Accessories</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="card-body">
+                                <div id="admin-products-list">
+                                    <!-- Products will be loaded here -->
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Container -->
+    <div class="toast-container"></div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/js/bootstrap.bundle.min.js"></script>
+    <script src="../assets/js/app.js"></script>
+    
+    <script>
+        function toggleAddProduct() {
+            const section = document.getElementById('add-product-section');
+            section.classList.toggle('d-none');
+        }
+        
+        // Enhanced loadAdminProducts function
+        function loadAdminProducts() {
+            const adminProducts = JSON.parse(localStorage.getItem('adminProducts') || '[]');
+            const container = document.getElementById('admin-products-list');
+            
+            if (!container) return;
+            
+            if (adminProducts.length === 0) {
+                container.innerHTML = `
+                    <div class="text-center py-5">
+                        <i class="fas fa-box-open fa-3x text-muted mb-3"></i>
+                        <h5>No Products Added</h5>
+                        <p class="text-muted">Click "Add New Product" to get started</p>
+                    </div>
+                `;
+                return;
+            }
+            
+            container.innerHTML = `
+                <div class="table-responsive">
+                    <table class="table table-hover">
+                        <thead class="table-light">
+                            <tr>
+                                <th>Product</th>
+                                <th>Category</th>
+                                <th>Price</th>
+                                <th>Stock</th>
+                                <th>Status</th>
+                                <th>Added Date</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            ${adminProducts.map(product => `
+                                <tr>
+                                    <td>
+                                        <div class="d-flex align-items-center">
+                                            <img src="${product.img || 'https://via.placeholder.com/50x50'}" 
+                                                 class="rounded me-3" width="50" height="50" alt="${product.name}">
+                                            <div>
+                                                <h6 class="mb-0">${product.name}</h6>
+                                                <small class="text-muted">${product.desc.substring(0, 50)}${product.desc.length > 50 ? '...' : ''}</small>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <span class="badge bg-primary text-capitalize">${product.category}</span>
+                                    </td>
+                                    <td class="fw-bold">₹${product.price.toLocaleString('en-IN')}</td>
+                                    <td>${product.stock || 'N/A'}</td>
+                                    <td>
+                                        <span class="badge ${product.inStock ? 'bg-success' : 'bg-danger'}">
+                                            ${product.inStock ? 'In Stock' : 'Out of Stock'}
+                                        </span>
+                                    </td>
+                                    <td>${new Date(product.createdAt).toLocaleDateString()}</td>
+                                    <td>
+                                        <div class="btn-group btn-group-sm">
+                                            <button class="btn btn-outline-primary" onclick="editAdminProduct(${product.id})" title="Edit">
+                                                <i class="fas fa-edit"></i>
+                                            </button>
+                                            <button class="btn btn-outline-info" onclick="viewProduct(${product.id})" title="View">
+                                                <i class="fas fa-eye"></i>
+                                            </button>
+                                            <button class="btn btn-outline-danger" onclick="deleteAdminProduct(${product.id})" title="Delete">
+                                                <i class="fas fa-trash"></i>
+                                            </button>
+                                        </div>
+                                    </td>
+                                </tr>
+                            `).join('')}
+                        </tbody>
+                    </table>
+                </div>
+            `;
+        }
+        
+        // Enhanced handleAddProduct function
+        function handleAddProduct(event) {
+            event.preventDefault();
+            
+            const name = document.getElementById('product-name').value.trim();
+            const price = parseFloat(document.getElementById('product-price').value);
+            const category = document.getElementById('product-category').value;
+            const description = document.getElementById('product-description').value.trim();
+            const imageUrl = document.getElementById('product-image').value.trim() || 'https://via.placeholder.com/300x300?text=No+Image';
+            const stock = parseInt(document.getElementById('product-stock').value) || 0;
+            const status = document.getElementById('product-status').value === 'true';
+            
+            // Validation with enhanced error messages
+            if (!name || name.length < 3) {
+                showToast('Product name must be at least 3 characters long', 'warning');
+                return;
+            }
+            
+            if (!price || price <= 0) {
+                showToast('Please enter a valid price greater than 0', 'warning');
+                return;
+            }
+            
+            if (!category) {
+                showToast('Please select a product category', 'warning');
+                return;
+            }
+            
+            if (!description || description.length < 10) {
+                showToast('Description must be at least 10 characters long', 'warning');
+                return;
+            }
+            
+            const adminProducts = JSON.parse(localStorage.getItem('adminProducts') || '[]');
+            
+            const newProduct = {
+                id: Date.now(),
+                name,
+                price,
+                category,
+                desc: description,
+                img: imageUrl,
+                stock,
+                inStock: status,
+                rating: 4.0 + Math.random(), // Random rating between 4.0-5.0
+                createdAt: new Date().toISOString()
+            };
+            
+            adminProducts.push(newProduct);
+            localStorage.setItem('adminProducts', JSON.stringify(adminProducts));
+            
+            showToast(`Product "${name}" added successfully!`, 'success');
+            event.target.reset();
+            toggleAddProduct();
+            loadAdminProducts();
+        }
+        
+        function editAdminProduct(id) {
+            const adminProducts = JSON.parse(localStorage.getItem('adminProducts') || '[]');
+            const product = adminProducts.find(p => p.id === id);
+            
+            if (product) {
+                // Fill form with product data
+                document.getElementById('product-name').value = product.name;
+                document.getElementById('product-price').value = product.price;
+                document.getElementById('product-category').value = product.category;
+                document.getElementById('product-description').value = product.desc;
+                document.getElementById('product-image').value = product.img;
+                document.getElementById('product-stock').value = product.stock || 0;
+                document.getElementById('product-status').value = product.inStock.toString();
+                
+                // Show add product section
+                document.getElementById('add-product-section').classList.remove('d-none');
+                
+                // Change form behavior for editing
+                const form = document.getElementById('add-product-form');
+                form.setAttribute('data-edit-id', id);
+                
+                showToast('Product loaded for editing', 'info');
+            }
+        }
+        
+        function viewProduct(id) {
+            const adminProducts = JSON.parse(localStorage.getItem('adminProducts') || '[]');
+            const product = adminProducts.find(p => p.id === id);
+            
+            if (product) {
+                // Create modal or redirect to product view
+                alert(`Product Details:\n\nName: ${product.name}\nPrice: ₹${product.price}\nCategory: ${product.category}\nDescription: ${product.desc}`);
+            }
+        }
+        
+        // Enhanced delete function
+        function deleteAdminProduct(id) {
+            const adminProducts = JSON.parse(localStorage.getItem('adminProducts') || '[]');
+            const product = adminProducts.find(p => p.id === id);
+            
+            if (!product) return;
+            
+            const confirmed = confirm(`Are you sure you want to delete "${product.name}"?\n\nThis action cannot be undone.`);
+            
+            if (confirmed) {
+                const updatedProducts = adminProducts.filter(product => product.id !== id);
+                localStorage.setItem('adminProducts', JSON.stringify(updatedProducts));
+                showToast(`Product "${product.name}" deleted successfully!`, 'success');
+                loadAdminProducts();
+            }
+        }
+        
+        // Search and filter functionality
+        function setupSearchAndFilter() {
+            const searchInput = document.getElementById('search-products');
+            const categoryFilter = document.getElementById('filter-category');
+            
+            if (searchInput) {
+                searchInput.addEventListener('input', filterProducts);
+            }
+            
+            if (categoryFilter) {
+                categoryFilter.addEventListener('change', filterProducts);
+            }
+        }
+        
+        function filterProducts() {
+            const searchTerm = document.getElementById('search-products').value.toLowerCase();
+            const selectedCategory = document.getElementById('filter-category').value;
+            
+            let filteredProducts = JSON.parse(localStorage.getItem('adminProducts') || '[]');
+            
+            // Apply search filter
+            if (searchTerm) {
+                filteredProducts = filteredProducts.filter(product => 
+                    product.name.toLowerCase().includes(searchTerm) ||
+                    product.desc.toLowerCase().includes(searchTerm)
+                );
+            }
+            
+            // Apply category filter
+            if (selectedCategory) {
+                filteredProducts = filteredProducts.filter(product => 
+                    product.category === selectedCategory
+                );
+            }
+            
+            // Update display
+            displayFilteredProducts(filteredProducts);
+        }
+        
+        function displayFilteredProducts(products) {
+            const container = document.getElementById('admin-products-list');
+            
+            if (products.length === 0) {
+                container.innerHTML = `
+                    <div class="text-center py-5">
+                        <i class="fas fa-search fa-3x text-muted mb-3"></i>
+                        <h5>No Products Found</h5>
+                        <p class="text-muted">Try adjusting your search or filters</p>
+                    </div>
+                `;
+                return;
+            }
+            
+            // Use similar table structure as loadAdminProducts
+            container.innerHTML = `
+                <div class="table-responsive">
+                    <table class="table table-hover">
+                        <thead class="table-light">
+                            <tr>
+                                <th>Product</th>
+                                <th>Category</th>
+                                <th>Price</th>
+                                <th>Stock</th>
+                                <th>Status</th>
+                                <th>Added Date</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            ${products.map(product => `
+                                <tr>
+                                    <td>
+                                        <div class="d-flex align-items-center">
+                                            <img src="${product.img || 'https://via.placeholder.com/50x50'}" 
+                                                 class="rounded me-3" width="50" height="50" alt="${product.name}">
+                                            <div>
+                                                <h6 class="mb-0">${product.name}</h6>
+                                                <small class="text-muted">${product.desc.substring(0, 50)}${product.desc.length > 50 ? '...' : ''}</small>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <span class="badge bg-primary text-capitalize">${product.category}</span>
+                                    </td>
+                                    <td class="fw-bold">₹${product.price.toLocaleString('en-IN')}</td>
+                                    <td>${product.stock || 'N/A'}</td>
+                                    <td>
+                                        <span class="badge ${product.inStock ? 'bg-success' : 'bg-danger'}">
+                                            ${product.inStock ? 'In Stock' : 'Out of Stock'}
+                                        </span>
+                                    </td>
+                                    <td>${new Date(product.createdAt).toLocaleDateString()}</td>
+                                    <td>
+                                        <div class="btn-group btn-group-sm">
+                                            <button class="btn btn-outline-primary" onclick="editAdminProduct(${product.id})" title="Edit">
+                                                <i class="fas fa-edit"></i>
+                                            </button>
+                                            <button class="btn btn-outline-info" onclick="viewProduct(${product.id})" title="View">
+                                                <i class="fas fa-eye"></i>
+                                            </button>
+                                            <button class="btn btn-outline-danger" onclick="deleteAdminProduct(${product.id})" title="Delete">
+                                                <i class="fas fa-trash"></i>
+                                            </button>
+                                        </div>
+                                    </td>
+                                </tr>
+                            `).join('')}
+                        </tbody>
+                    </table>
+                </div>
+            `;
+        }
+        
+        // Initialize page
+        document.addEventListener('DOMContentLoaded', function() {
+            loadAdminProducts();
+            setupSearchAndFilter();
+            
+            // Enhanced form handler
+            const addProductForm = document.getElementById('add-product-form');
+            if (addProductForm) {
+                addProductForm.addEventListener('submit', handleAddProduct);
+            }
+        });
+        
+        // Make functions global
+        window.toggleAddProduct = toggleAddProduct;
+        window.editAdminProduct = editAdminProduct;
+        window.viewProduct = viewProduct;
+        window.deleteAdminProduct = deleteAdminProduct;
+        window.loadAdminProducts = loadAdminProducts;
+        window.handleAddProduct = handleAddProduct;
+    </script>
+</body>
+</html>
